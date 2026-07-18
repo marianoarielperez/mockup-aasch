@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/img/logo.png">
+<title>SIGA · Módulo Atletas — Maqueta</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="tartan-strip"></div>
+<div class="app">
+
+  <aside class="side" id="side">
+    <div class="brand">
+      <img src="assets/img/logo.png" alt="AASCh">
+      <div class="bt"><div class="b1">SIGA</div><div class="b2">AASCh · Gestión</div></div>
+      <button class="side-toggle" id="side-toggle" onclick="toggleSide()" aria-label="Colapsar menú" title="Colapsar menú">«</button>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-user">
+      <div class="av">CA</div>
+      <div class="ut"><div class="un">Comisión AASCh</div><div class="ur">Administración general</div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div>
+        <div class="mod-eyebrow">Módulo 01</div>
+        <h1>Atletas</h1>
+      </div>
+      <div class="demo-badge">Maqueta de demostración · datos ilustrativos</div>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="toolbar">
+      <div class="search"><span class="ic">⌕</span><input id="q" type="search" placeholder="Buscar por nombre o DNI" aria-label="Buscar atleta"></div>
+      <select id="f-club" aria-label="Filtrar por club"></select>
+      <select id="f-cat" aria-label="Filtrar por categoría"></select>
+      <select id="f-rama" aria-label="Filtrar por rama">
+        <option value="">Rama: todas</option><option value="F">Femenina</option><option value="M">Masculina</option>
+      </select>
+      <select id="f-apto" aria-label="Filtrar por apto físico">
+        <option value="">Apto: todos</option><option value="ok">Vigente</option><option value="warn">Por vencer</option><option value="bad">Vencido</option>
+      </select>
+      <button class="tb-btn" onclick="toast('Demo: abriría el asistente de importación desde Excel o desde la base Access actual.')">Importar Excel</button>
+      <button class="tb-btn" onclick="exportar()">Exportar Excel</button>
+      <button class="tb-btn primary" onclick="toast('Demo: abriría el formulario de alta de atleta.')">+ Nuevo atleta</button>
+    </div>
+
+    <div class="twrap">
+      <table aria-label="Listado de atletas">
+        <thead><tr>
+          <th>Atleta</th><th>Club</th><th>Cat. <span style="letter-spacing:0;text-transform:none;font-weight:600;">(auto)</span></th>
+          <th class="hide-m">Rama</th><th>Apto físico</th><th class="hide-m">Mejor marca</th><th></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" style="display:none;">Ningún atleta coincide con la búsqueda. Probá con otro nombre o quitá filtros.</div>
+      <div class="tfoot"><span id="count"></span><span>La vista del delegado de club muestra este mismo panel, filtrado a sus atletas.</span></div>
+    </div>
+
+    <p class="foot-note">SIGA · Sistema Integral de Gestión de Atletismo — maqueta del módulo 01 para la AASCh. Los datos son ilustrativos; incluyen registros de ejemplo de la base actual de competencias.</p>
+  </main>
+</div>
+
+<div class="overlay" id="overlay" onclick="cerrarFicha()"></div>
+<aside class="ficha" id="ficha" aria-label="Ficha del atleta">
+  <div class="ficha-tartan"></div>
+  <div class="ficha-head">
+    <div class="av" id="fx-av"></div>
+    <div><h2 id="fx-nombre"></h2><div class="fh-sub" id="fx-sub"></div></div>
+    <button class="ficha-close" onclick="cerrarFicha()" aria-label="Cerrar ficha">×</button>
+  </div>
+  <div class="ficha-body">
+    <div class="fsec">Datos personales</div>
+    <div class="fgrid" id="fx-datos"></div>
+    <div class="fsec">Apto físico</div>
+    <div class="apto-card" id="fx-apto"></div>
+    <div class="fsec">Marcas · mejores personales</div>
+    <table class="marcas"><thead><tr><th>Prueba</th><th>PB</th><th>SB 2026</th><th>Torneo</th></tr></thead><tbody id="fx-marcas"></tbody></table>
+    <div class="fsec">Recorrido por clubes</div>
+    <div id="fx-clubes" style="font-size:13px;"></div>
+  </div>
+  <div class="ficha-foot">
+    <button class="tb-btn primary" onclick="toast('Demo: abriría la edición de la ficha.')">Editar ficha</button>
+    <button class="tb-btn" onclick="toast('Demo: descargaría la ficha en PDF.')">Descargar PDF</button>
+    <button class="tb-btn" onclick="toast('Credencial digital con QR - módulo 4 del catálogo SIGA.')">Credencial QR</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
